@@ -69,7 +69,7 @@
 
 ## 📈 Contribution Graph
 
-![Graph](https://github-readme-activity-graph.vercel.app/graph?username=souviknaskar8&theme=tokyo-night)
+[Graph](https://github-readme-activity-graph.vercel.app/graph?username=souviknaskar8&theme=tokyo-night)
 
 ---
 
