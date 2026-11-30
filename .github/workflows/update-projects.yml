@@ -1,0 +1,77 @@
+name: Update Projects
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:          # manual "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild the Projects section
+        env:
+          GH_TOKEN: ${{ github.token }}
+          USERNAME: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+
+          user = os.environ["USERNAME"]
+          repos, page = [], 1
+          while True:
+              req = urllib.request.Request(
+                  f"https://api.github.com/users/{user}/repos?type=owner&per_page=100&page={page}",
+                  headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                           "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(req) as res:
+                  batch = json.load(res)
+              repos += batch
+              if len(batch) < 100:
+                  break
+              page += 1
+
+          # Skip forks, archived/private repos and the profile repo itself
+          repos = [r for r in repos
+                   if not (r["fork"] or r["archived"] or r["private"])
+                   and r["name"].lower() != user.lower()]
+          repos.sort(key=lambda r: r["created_at"], reverse=True)
+
+          blocks = []
+          for r in repos:
+              title = r["name"].replace("-", " ").replace("_", " ")
+              desc = " ".join((r["description"] or "Description coming soon.").split())
+              desc = desc.replace("<", "&lt;").replace(">", "&gt;")
+              lines = [f"### 🚀 {title}", desc, ""]
+              if r["language"]:
+                  lines.append(f"- **Main language:** {r['language']}")
+              links = f"[💻 Code]({r['html_url']})"
+              if r["homepage"]:
+                  links += f" · [🌐 Live Demo]({r['homepage']})"
+              lines.append(f"- {links}")
+              blocks.append("\n".join(lines))
+
+          start, end = "<!-- PROJECTS:START -->", "<!-- PROJECTS:END -->"
+          with open("README.md", encoding="utf-8") as f:
+              text = f.read()
+          if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+              raise SystemExit("README.md needs one START marker followed by one END marker.")
+          before = text.split(start)[0]
+          after = text.split(end)[1]
+          body = "\n\n".join(blocks)
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(f"{before}{start}\n{body}\n{end}{after}")
+          EOF
+
+      - name: Commit if changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update projects section"
+          git push
