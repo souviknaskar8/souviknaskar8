@@ -76,8 +76,23 @@
 ## 📂 Projects
 
 <!-- PROJECTS:START -->
+### 🚀 House Price Prediction 
+A machine learning project that predicts residential property prices in Kolkata based on location, property size, and other relevant features using data analysis and regression techniques.
 
+- **Main language:** Python
+- [💻 Code](https://github.com/souviknaskar8/House-Price-Prediction-) · [🌐 Live Demo](https://propestate.streamlit.app/)
 
+### 🚀 DATE PROPOSAL
+Description coming soon.
+
+- **Main language:** CSS
+- [💻 Code](https://github.com/souviknaskar8/DATE-PROPOSAL) · [🌐 Live Demo](https://date-proposal-star31.vercel.app)
+
+### 🚀 AI Fake News Detector
+Description coming soon.
+
+- **Main language:** Python
+- [💻 Code](https://github.com/souviknaskar8/AI-Fake-News-Detector)
 <!-- PROJECTS:END -->
 ---
 
