@@ -89,10 +89,10 @@ Description coming soon.
 - [💻 Code](https://github.com/souviknaskar8/DATE-PROPOSAL) · [🌐 Live Demo](https://date-proposal-star31.vercel.app)
 
 ### 🚀 AI Fake News Detector
-Description coming soon.
+An AI-powered Fake News Detector designed to analyze news content, assess its credibility, and identify potentially misleading information to promote digital awareness and combat misinformation.
 
 - **Main language:** Python
-- [💻 Code](https://github.com/souviknaskar8/AI-Fake-News-Detector)
+- [💻 Code](https://github.com/souviknaskar8/AI-Fake-News-Detector) · [🌐 Live Demo](https://ai-fake-news-detector-by-souvik-naskar.streamlit.app/)
 <!-- PROJECTS:END -->
 ---
 
