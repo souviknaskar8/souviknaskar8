@@ -155,16 +155,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Update projects section"
           git push
-  <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?color=00FF00&lines=Will+Upload+Soon...;Working+On+More+AI/ML+Projects">
-  </p>
-
-  <p align="center"> <img src="https://media.giphy.com/media/ZVik7pBtu9dNS/giphy.gif" width="400"></P>    
-  
-
- <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?color=00FF00&lines=Initializing...;Loading+More+AI+Models...">
- </p>
 
 <!-- PROJECTS:END -->
 ---
