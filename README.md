@@ -83,7 +83,7 @@ A machine learning project that predicts residential property prices in Kolkata 
 - [💻 Code](https://github.com/souviknaskar8/House-Price-Prediction-) · [🌐 Live Demo](https://propestate.streamlit.app/)
 
 ### 🚀 DATE PROPOSAL
-Description coming soon.
+A fun and interactive date proposal website designed to ask someone out in a creative, playful, and romantic way, featuring cute animations and engaging interactions.
 
 - **Main language:** CSS
 - [💻 Code](https://github.com/souviknaskar8/DATE-PROPOSAL) · [🌐 Live Demo](https://date-proposal-star31.vercel.app)
